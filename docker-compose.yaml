@@ -1,0 +1,42 @@
+services:
+
+  iam-mongo:
+    image: mongo:7
+    container_name: iam-mongo
+    restart: always
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: iamdb
+#      MONGO_INITDB_ROOT_USERNAME: root
+#      MONGO_INITDB_ROOT_PASSWORD: rootpass
+#    healthcheck:
+#      test: [ "CMD", "mongo", "--username", "root", "--password", "rootpass", "--eval", "db.adminCommand('ping')" ]
+#      interval: 5s
+#      timeout: 2s
+#      retries: 5
+    volumes:
+      - mongo-data:/data/db
+
+  iam-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: iam-service:latest
+    container_name: iam-service
+    restart: always
+    depends_on:
+      - iam-mongo
+    ports:
+      - "8081:8081"
+    environment:
+#      SPRING_PROFILES_ACTIVE: docker
+#      MONGO_URI: mongodb://iam-mongo:27017/iamdb
+      SPRING_DATA_MONGODB_URI: mongodb://iam-mongo:27017/iamdb
+      JWT_SECRET: MyLocalDevSecretKey123456789
+    # optional but good practice
+    # env_file:
+    #   - .env
+
+volumes:
+  mongo-data:
