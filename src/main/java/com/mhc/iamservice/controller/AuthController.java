@@ -15,6 +15,7 @@ public class AuthController {
 
     @PostMapping("/register")
     public ResponseEntity<AuthResponse> register(@RequestBody RegisterRequest request) {
+        System.out.println("🔥 REGISTER ENDPOINT HIT 🔥");
         return ResponseEntity.ok(authService.register(request));
     }
 
