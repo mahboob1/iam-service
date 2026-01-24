@@ -33,7 +33,7 @@ services:
 #      SPRING_PROFILES_ACTIVE: docker
 #      MONGO_URI: mongodb://iam-mongo:27017/iamdb
       SPRING_DATA_MONGODB_URI: mongodb://iam-mongo:27017/iamdb
-      JWT_SECRET: MyLocalDevSecretKey123456789
+      JWT_SECRET: s4G8Fv0pM8K7H1wZ9aL2xV7uR6bT1cJ5qP3nY2rX0uA=
     # optional but good practice
     # env_file:
     #   - .env

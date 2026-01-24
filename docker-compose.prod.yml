@@ -19,7 +19,7 @@ services:
       - "80:8081"
     environment:
       SPRING_DATA_MONGODB_URI: mongodb://mongo:27017/iamdb
-      JWT_SECRET: change-this-to-a-very-long-secret-please
+      JWT_SECRET: s4G8Fv0pM8K7H1wZ9aL2xV7uR6bT1cJ5qP3nY2rX0uA=
 
 volumes:
   mongo-data:
