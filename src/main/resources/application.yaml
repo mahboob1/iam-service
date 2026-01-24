@@ -6,8 +6,8 @@ spring:
     name: iam-service
   data:
     mongodb:
-      uri: mongodb://localhost:27017/iamdb
-#      uri: ${SPRING_DATA_MONGODB_URI}
+#      uri: mongodb://localhost:27017/iamdb
+      uri: ${SPRING_DATA_MONGODB_URI}
 
 jwt:
 #  secret: MyLocalDevSecretKey123456789
